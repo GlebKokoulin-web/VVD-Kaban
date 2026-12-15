@@ -18,7 +18,7 @@ export function Footer() {
                 </div>
               </div>
               <div>
-                <h3 className="text-white">VVD Kaban</h3>
+                <h3 className="text-white">Kaban</h3>
               </div>
             </div>
             <p className="text-gray-400">
@@ -69,9 +69,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
-          <p>
-            &copy; {new Date().getFullYear()} VVD Kaban. Все права защищены.
-          </p>
+          <p>&copy; {new Date().getFullYear()} Kaban. Все права защищены.</p>
           <div className="mt-4 space-x-4">
             <a
               href="/legal"
