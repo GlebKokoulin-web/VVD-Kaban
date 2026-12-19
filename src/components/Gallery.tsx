@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import LocalVideo from "./ui/video";
+import useEmblaCarousel from "embla-carousel-react";
+import { twMerge } from "tailwind-merge";
 
 const galleryImages = [
   {
@@ -59,6 +60,7 @@ export function Gallery() {
     title: string;
   } | null>(null);
 
+  
   return (
     <section id="gallery" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
