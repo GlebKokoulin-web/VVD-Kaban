@@ -6,3 +6,6 @@ declare namespace JSX {
     [elem: string]: any;
   }
 }
+
+// Импорт CSS-файлов
+declare module "*.css";
