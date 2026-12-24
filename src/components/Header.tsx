@@ -27,6 +27,7 @@ export function Header() {
     { label: "Услуги", id: "services" },
     { label: "Преимущества", id: "benefits" },
     { label: "Наши работы", id: "gallery" },
+    { label: "Отзывы", id: "reviews" },
     { label: "Контакты", id: "contact" },
   ];
 

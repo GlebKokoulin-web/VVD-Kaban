@@ -1,0 +1,82 @@
+/* Раскладка карусели отзывов.
+   В проекте нет сборки Tailwind (src/index.css — готовый скомпилированный файл),
+   поэтому новые утилитарные классы здесь не появляются и стили заданы обычным CSS. */
+
+.reviews-carousel {
+  position: relative;
+}
+
+.reviews-track {
+  display: flex;
+  margin-left: -1.5rem;
+}
+
+.reviews-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .reviews-slide {
+    flex-basis: 50%;
+  }
+}
+
+.reviews-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .reviews-card {
+    height: 520px;
+  }
+}
+
+.reviews-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reviews-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s;
+}
+
+.reviews-arrow:hover {
+  background: #ffffff;
+}
+
+.reviews-arrow-prev {
+  left: 0.75rem;
+}
+
+.reviews-arrow-next {
+  right: 0.75rem;
+}

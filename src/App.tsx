@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { Benefits } from './components/Benefits';
 import { Gallery } from './components/Gallery';
+import { Reviews } from './components/Reviews';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { LegalPage } from './pages/LegalPage';
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
         <Services />
         <Benefits />
         <Gallery />
+        <Reviews />
         <Contact />
         <Footer />
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import {
@@ -9,52 +9,14 @@ import {
 } from "./ui/carousel";
 import "../styles/components/Gallery.css";
 import { galleryImages, type GalleryImage } from "../data/galleryImages";
+import { useShiftWheelCarousel } from "../hooks/useShiftWheelCarousel";
 
 export function Gallery() {
   const [api, setApi] = useState<CarouselApi>();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
 
-  // Shift + колёсико мыши листает карусель по горизонтали
-  useEffect(() => {
-    const el = carouselRef.current;
-    if (!el || !api) return;
-
-    let delta = 0;
-    let resetTimer: number | undefined;
-
-    const handleWheel = (event: WheelEvent) => {
-      if (!event.shiftKey) return;
-      event.preventDefault();
-
-      // В разных браузерах Shift+колесо приходит как deltaX или как deltaY
-      const raw =
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-          ? event.deltaX
-          : event.deltaY;
-      // Для строчного режима (Firefox) переводим строки в пиксели
-      delta += event.deltaMode === 1 ? raw * 16 : raw;
-
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        delta = 0;
-      }, 150);
-
-      if (delta >= 40) {
-        delta = 0;
-        api.scrollNext();
-      } else if (delta <= -40) {
-        delta = 0;
-        api.scrollPrev();
-      }
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", handleWheel);
-      window.clearTimeout(resetTimer);
-    };
-  }, [api]);
+  useShiftWheelCarousel(api, carouselRef);
 
   // 3 ряда: группируем фото по 3 в колонку, колонки листаются каруселью
   const columns = [];
