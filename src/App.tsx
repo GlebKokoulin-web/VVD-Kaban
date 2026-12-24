@@ -14,7 +14,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <div className="min-h-screen">
+      <div className="min-h-screen overflow-x-hidden">
         <Toaster position="top-center" richColors />
         <Header />
         <Hero />
