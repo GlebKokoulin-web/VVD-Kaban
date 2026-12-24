@@ -1,7 +1,5 @@
-"use client";
-
-import { Phone, Mail, Menu, X } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import {
   Sheet,
@@ -23,6 +21,16 @@ export function Header() {
     setOpen(false);
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      // Переход на главную с другой страницы: сбрасываем прокрутку
+      window.scrollTo({ top: 0 });
+    }
+  };
+
   const navItems = [
     { label: "Услуги", id: "services" },
     { label: "Преимущества", id: "benefits" },
@@ -31,23 +39,26 @@ export function Header() {
     { label: "Контакты", id: "contact" },
   ];
 
-  const titleTag = location.pathname === "/legal" ? "h1" : "h2";
-
   if (location.pathname === "/legal") {
     return (
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
-                <div className="text-white font-bold bg-white">
+              <div className="w-10 h-10 bg-white-600 rounded-lg flex items-center justify-center ">
+                <Link
+                  to="/"
+                  onClick={handleLogoClick}
+                  aria-label="На главную"
+                  className="block cursor-pointer "
+                >
                   <img
                     src="src/pictures/logo/logo.png"
-                    alt="logo"
+                    alt="Kaban — на главную"
                     width={40}
                     height={40}
                   />
-                </div>
+                </Link>
               </div>
               <div>
                 <h1 className="text-primary">Kaban</h1>
@@ -67,15 +78,20 @@ export function Header() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
-              <div className="text-white font-bold bg-white">
+            <div className="w-10 h-10 bg-white-600 rounded-lg flex items-center justify-center">
+              <Link
+                to="/"
+                onClick={handleLogoClick}
+                aria-label="На главную"
+                className="block cursor-pointer"
+              >
                 <img
                   src="src/pictures/logo/logo.png"
-                  alt="logo"
+                  alt="Kaban — на главную"
                   width={40}
                   height={40}
                 />
-              </div>
+              </Link>
             </div>
             <div>
               <h2 className="text-primary">Kaban</h2>
